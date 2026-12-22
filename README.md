@@ -15,6 +15,8 @@ is written against its published SDK but has not been tried with the extension i
 
 ![A loan page: 400 dollars on BNB Chain, 1 ZEC on Zcash, and the escrow address to lock it in](docs/loan.jpg)
 
+[Watch a whole loan in 84 seconds](docs/demo.mp4), filmed on the local devnet with the waiting cut out. The voice is synthetic.
+
 ## How it works
 
 Two secrets tie the chains together. The borrower holds `a`, the lender holds `b`, and only their hashes are public.
