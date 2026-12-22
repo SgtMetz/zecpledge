@@ -112,8 +112,18 @@ a {
   gap: 0.6rem;
 }
 
-.wallet {
+.wallet,
+.intro-links {
   align-items: center;
+}
+
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
 }
 
 /* Buttons */

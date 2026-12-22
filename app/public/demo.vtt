@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:06.191
+If you hold ZEC and need dollars on BNB Chain, you can sell it, or hand it to a bridge.
+
+2
+00:00:06.191 --> 00:00:07.967
+ZecPledge is a third way:
+
+3
+00:00:07.967 --> 00:00:10.426
+borrow, and leave the ZEC on Zcash.
+
+4
+00:00:11.388 --> 00:00:13.686
+A lender deposits the loan, and a bond.
+
+5
+00:00:13.686 --> 00:00:17.340
+The app shows up to what price the borrower's ZEC is covered.
+
+6
+00:00:20.694 --> 00:00:22.093
+The borrower accepts.
+
+7
+00:00:22.093 --> 00:00:26.427
+That creates a Zcash address only these two can ever spend from.
+
+8
+00:00:26.427 --> 00:00:32.427
+The contract on BNB Chain computes the same address, so nobody has to trust this website.
+
+9
+00:00:33.227 --> 00:00:34.265
+The ZEC goes in.
+
+10
+00:00:34.265 --> 00:00:37.573
+It is native ZEC, here on a private Zcash network.
+
+11
+00:00:37.573 --> 00:00:39.520
+Not a token on another chain.
+
+12
+00:00:40.319 --> 00:00:42.559
+The lender checks Zcash, and confirms.
+
+13
+00:00:44.175 --> 00:00:46.002
+The borrower draws the dollars.
+
+14
+00:00:46.002 --> 00:00:51.365
+Drawing reveals a secret that would let the lender take the ZEC, but only after a default.
+
+15
+00:00:52.164 --> 00:00:54.340
+Three weeks later, the borrower repays.
+
+16
+00:01:00.569 --> 00:01:03.878
+To collect, the lender has to reveal their own secret.
+
+17
+00:01:03.878 --> 00:01:06.330
+And that is exactly what frees the ZEC.
+
+18
+00:01:07.130 --> 00:01:08.922
+The ZEC is back with the borrower.
+
+19
+00:01:11.268 --> 00:01:13.926
+Defaults, disappearing lenders, cheating.
+
+20
+00:01:13.926 --> 00:01:17.753
+Six complete loans run against real nodes for both chains.
+
+21
+00:01:18.553 --> 00:01:21.338
+No bridge, no oracle, nobody in the middle.
+
+22
+00:01:21.338 --> 00:01:22.051
+ZecPledge.

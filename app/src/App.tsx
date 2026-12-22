@@ -14,17 +14,45 @@ import { Act, usePoll } from './ui.tsx'
 import { demoWallets, discoverWallets, type WalletOption } from './wallets.ts'
 import { readEscrow } from './zec.ts'
 
+const REPOSITORY = 'https://github.com/SgtMetz/zecpledge'
+
 export function App() {
-  if (!config.desk) {
-    return (
-      <main>
-        <h1>Not configured yet</h1>
-        <p>Deploy the contracts, set VITE_DESK to the PledgeDesk address and build again. The README has the commands.</p>
-      </main>
-    )
-  }
-  return <Page address={config.desk} />
+  return config.desk ? <Page address={config.desk} /> : <Preview />
 }
+
+/** What a build without a deployed contract shows. */
+function Preview() {
+  return (
+    <>
+      <header>
+        <Mark />
+      </header>
+      <main>
+        <section>
+          <h1>Borrow dollars on BNB Chain. Leave your ZEC on Zcash.</h1>
+          <p class="lead">
+            ZecPledge does not have a contract on a public test network yet. This is a whole loan on a private copy of both chains, with the
+            waiting cut out.
+          </p>
+          <video controls preload="metadata" src="demo.mp4">
+            <track kind="captions" src="demo.vtt" srclang="en" label="English" />
+          </video>
+          <p>
+            <a href={REPOSITORY}>Read the code, or run it yourself</a>
+          </p>
+          <p class="fine">Setting up your own copy? Deploy the contracts, set VITE_DESK to the PledgeDesk address and build again.</p>
+        </section>
+      </main>
+    </>
+  )
+}
+
+const Mark = () => (
+  <a class="mark" href="#/">
+    <span>Zec</span>
+    <span>Pledge</span>
+  </a>
+)
 
 function Page({ address }: { address: `0x${string}` }) {
   const desk = usePoll(() => readDesk(address), config.pollMs, [address])
@@ -40,10 +68,7 @@ function Page({ address }: { address: `0x${string}` }) {
   return (
     <>
       <header>
-        <a class="mark" href="#/">
-          <span>Zec</span>
-          <span>Pledge</span>
-        </a>
+        <Mark />
         <span class="network">{config.name}</span>
         <WalletMenu wallet={wallet} use={use} desk={desk.value} />
       </header>
@@ -117,9 +142,12 @@ function Home() {
           Your ZEC waits in a Zcash address that only you or your lender can ever spend from, under rules fixed before you send it. No
           bridge, no wrapped ZEC, nobody in the middle.
         </p>
-        <a class="button" href="#/lend">
-          Lend against ZEC
-        </a>
+        <p class="actions intro-links">
+          <a class="button" href="#/lend">
+            Lend against ZEC
+          </a>
+          <a href="demo.mp4">Watch a whole loan</a>
+        </p>
       </section>
       <List title="Your loans" loans={mine.filter((l) => !over(l))} note={next} />
       <section>

@@ -1,5 +1,6 @@
 name: Website
-# Publishes the web app to GitHub Pages, once the repository variable VITE_DESK holds the address of a deployed PledgeDesk.
+# Publishes the web app to GitHub Pages. Until the repository variable VITE_DESK holds the address of a deployed PledgeDesk,
+# the site only shows the demo video.
 on:
   push:
     branches: [main]
@@ -16,7 +17,6 @@ concurrency:
 
 jobs:
   publish:
-    if: vars.VITE_DESK != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment:

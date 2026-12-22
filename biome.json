@@ -1,6 +1,15 @@
 {
   "files": {
-    "includes": ["**", "!dist", "!contracts/lib", "!contracts/out", "!contracts/cache", "!sdk/test/vectors", "!sdk/test/fixtures"]
+    "includes": [
+      "**",
+      "!dist",
+      "!contracts/lib",
+      "!contracts/out",
+      "!contracts/cache",
+      "!contracts/broadcast",
+      "!sdk/test/vectors",
+      "!sdk/test/fixtures"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
