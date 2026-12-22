@@ -42,7 +42,9 @@ export class Zebrad extends ZebraClient {
     writeFileSync(config, template.replace('MINER_ADDRESS', MINER_ADDRESS).replace('RPC_PORT', String(port)))
 
     const [command, args] = zebradCommand(config)
-    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] })
+    // zebrad reads every ZEBRA_ variable as configuration, and stops on one it does not know.
+    const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('ZEBRA_')))
+    const child = spawn(command, args, { env, stdio: ['ignore', 'pipe', 'pipe'] })
     let log = ''
     child.stdout.on('data', (chunk) => (log += chunk))
     child.stderr.on('data', (chunk) => (log += chunk))
