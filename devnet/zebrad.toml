@@ -1,0 +1,26 @@
+# A private Zcash chain with every network upgrade active. Zebra skips proof of work on Regtest.
+[network]
+network = "Regtest"
+listen_addr = "127.0.0.1:0"
+
+[network.testnet_parameters.activation_heights]
+NU5 = 1
+NU6 = 1
+"NU6.1" = 1
+"NU6.2" = 1
+"NU6.3" = 1
+NU7 = 1
+NU8 = 1
+
+[state]
+ephemeral = true
+
+[rpc]
+listen_addr = "127.0.0.1:RPC_PORT"
+enable_cookie_auth = false
+
+[mining]
+miner_address = "MINER_ADDRESS"
+
+[tracing]
+use_color = false

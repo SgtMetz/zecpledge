@@ -1,0 +1,38 @@
+{
+  "info": {
+    "status": 200,
+    "headers": {
+      "grpc-status": null,
+      "grpc-message": null,
+      "content-type": "application/grpc-web+proto"
+    },
+    "body": "00000000890a06302e34332e3012065a696e646572180122047465737428c08b113208343265313330393238e1b2a30242286665336133373765376136376662356134313931616364356532613765613838613430366362303660e2b2a3026a1276382e302e302b6769742e35356664376637720d2f5a656272613a382e302e302f92010676302e372e30a00101800000000f677270632d7374617475733a300d0a"
+  },
+  "utxos": {
+    "status": 200,
+    "headers": {
+      "grpc-status": null,
+      "grpc-message": null,
+      "content-type": "application/grpc-web+proto"
+    },
+    "body": "00000000da0a6b0a2074b2c8c9dd9760a1f9d08da10fc21b4567ce011ede93854067630f6094eca31a10021a17a9140c0bcca02f3cba01a5d7423ac3903d40586399eb8720d0acf30e2894e33e3223743237655744676a46594a4756586d7a725865566a6e62354a337558444d39784839760a6b0a20ce2a00bdcd43fd879dee92a09a0024404519743fdcf9d53d8b11c04dcc51a17910021a17a9140c0bcca02f3cba01a5d7423ac3903d40586399eb8720d0acf30e2895e33e3223743237655744676a46594a4756586d7a725865566a6e62354a337558444d3978483976800000000f677270632d7374617475733a300d0a"
+  },
+  "badTx": {
+    "status": 200,
+    "headers": {
+      "grpc-status": null,
+      "grpc-message": null,
+      "content-type": "application/grpc-web+proto"
+    },
+    "body": "000000003208eaffffffffffffffff011225696f206572726f723a206661696c656420746f2066696c6c2077686f6c6520627566666572800000000f677270632d7374617475733a300d0a"
+  },
+  "badAddress": {
+    "status": 200,
+    "headers": {
+      "grpc-status": "3",
+      "grpc-message": "transparent%20address%20could%20not%20be%20parsed:%20parse%20error:%20invalid%20Bech32%20encoding",
+      "content-type": "application/grpc-web+proto"
+    },
+    "body": ""
+  }
+}

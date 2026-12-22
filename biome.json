@@ -1,0 +1,24 @@
+{
+  "files": {
+    "includes": ["**", "!dist", "!contracts/lib", "!contracts/out", "!contracts/cache", "!sdk/test/vectors", "!sdk/test/fixtures"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 140
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "arrowParentheses": "always"
+    }
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off"
+      }
+    }
+  }
+}

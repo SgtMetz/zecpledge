@@ -1,0 +1,8 @@
+node_modules/
+dist/
+contracts/out/
+cache/
+contracts/broadcast/
+.env*
+!.env.example
+SUBMISSION_BUNDLE.md
