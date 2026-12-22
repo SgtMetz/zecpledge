@@ -67,7 +67,8 @@ export class Zebrad extends ZebraClient {
     })
     for (let tries = 0; ; tries++) {
       if (failure) throw new Error(failure)
-      const ready = await node.info().then(
+      // zebrad answers other calls a moment before it has a first block to build on.
+      const ready = await node.call('getblocktemplate').then(
         () => true,
         () => false,
       )
