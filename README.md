@@ -9,9 +9,33 @@ borrower sends it. There is no wrapped ZEC, bridge, oracle, attestor, admin key 
 
 > Unaudited hackathon software. Use it on test networks only.
 
-**What has been tested.** Every way a loan can end has been run against a real `anvil` and a real `zebrad` 8.0.1, in the test
-suite. **What has not.** No loan has been run on the public testnets yet, and paying the escrow with the Noir Wallet extension
-is written against its published SDK but has not been tried with the extension itself.
+**What has been tested.** Every way a loan can end has been run against a real `anvil` and a real `zebrad` 8.0.1 in the test
+suite, and a full repaid `0.01 tZEC` loan (**Loan #1**) has completed across **public BSC testnet** and **public Zcash
+testnet** (transactions below). **What has not.** Paying the escrow with the Noir Wallet browser extension is written against
+`@noir-wallet/sdk` 2.2.0 but has not been tried with the extension itself (including whether it can pay a `t2…` P2SH address);
+Loan #1 locked its `0.01 tZEC` from a transparent Zcash testnet (`tm…`) wallet using the ZecPledge SDK, and the contracts have
+not been audited.
+
+## Live on public testnets
+
+- **Web app:** <https://sgtmetz.github.io/zecpledge/>
+- **PledgeDesk (BSC testnet, chain 97):** [`0x43cC3ad85176B7f62f02c00e12B2e30cDD87c3e3`](https://testnet.bscscan.com/address/0x43cC3ad85176B7f62f02c00e12B2e30cDD87c3e3)
+- **TestUSD (BSC testnet):** [`0xbB31fE1654b60d2aE978Ae9e8Af780cd8CA67CCb`](https://testnet.bscscan.com/address/0xbB31fE1654b60d2aE978Ae9e8Af780cd8CA67CCb)
+
+### Public testnet loan #1 (`0.01 tZEC` collateral, `4 tUSD` principal, `0.2 tUSD` interest, `6 tUSD` bond)
+
+Escrow address on Zcash testnet: `t2GVFz8a7BfQip2D5W6Lt4R7YAff3MCisUR` (on-chain `hash160`: `0x6d054e57a74160444de2482e6b7b60a66cebf112`).
+
+| Step                                                                          | Chain         | Transaction                                                                                                                |
+| ----------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Offer (deposit `4` principal + `6` bond, publish `H(b)`)                      | BSC testnet   | [`0xe4c2a15c…521a7804`](https://testnet.bscscan.com/tx/0xe4c2a15cdc052aab01914bb453c8e419e6c297459e8452b35c54b29d521a7804) |
+| Accept (publish `H(a)`, fix deadlines and `t2…` escrow)                       | BSC testnet   | [`0x961d9a05…b4fd28ba`](https://testnet.bscscan.com/tx/0x961d9a05fe41ab247eb10b7af538b263294a4940ec95d72ac1930d78b4fd28ba) |
+| Lock `0.01 tZEC` into `t2…` P2SH escrow (block `4774699`, transparent wallet) | Zcash testnet | [`b0f031e4…0efa50b8`](https://testnet.cipherscan.app/tx/b0f031e4b6b286d2e7652e6d51234bee5b227a325b60ffac83455e460efa50b8)  |
+| Confirm ZEC after 3 Zcash confirmations                                       | BSC testnet   | [`0x32125442…edb22da0`](https://testnet.bscscan.com/tx/0x32125442f0c2eb67c4ab78c303719fedbd7c6e1034f41821e39f0e31edb22da0) |
+| Draw `4 tUSD` principal (reveals `a`)                                         | BSC testnet   | [`0xdc6f09ca…06a5688a`](https://testnet.bscscan.com/tx/0xdc6f09cadd46ddce419b5a536f12806fa68bde64e35783a8c9df35db06a5688a) |
+| Repay `4.2 tUSD` (principal + interest)                                       | BSC testnet   | [`0x000390c1…f62d66b0`](https://testnet.bscscan.com/tx/0x000390c140c8fea3b3aec63a49fa269e3030b56f6f387c96e728c2c3f62d66b0) |
+| Release `10.2 tUSD` to lender (reveals `b`)                                   | BSC testnet   | [`0x460e3ec3…8920f061`](https://testnet.bscscan.com/tx/0x460e3ec320b6ac03f10f6266cff752b1778538dcd8ec0c2e95d936f8b920f061) |
+| Collect `0.00985 tZEC` from `t2…` escrow with on-chain `b` (block `4774704`)  | Zcash testnet | [`b0b486f3…ea9b69cb`](https://testnet.cipherscan.app/tx/b0b486f3ccaa129e49b17cc43134e5e717230b71528a62b87dd47141ea9b69cb)  |
 
 ![A loan page: 400 dollars on BNB Chain, 1 ZEC on Zcash, and the escrow address to lock it in](docs/loan.jpg)
 
@@ -160,9 +184,9 @@ const tx = spendEscrow({
 await zcash.broadcast(tx.hex)
 ```
 
-Noir Wallet covers both sides of a loan. Its EVM provider is found through EIP-6963 and signs on BNB Chain, and
-[`@noir-wallet/sdk`](https://www.npmjs.com/package/@noir-wallet/sdk) pays the escrow from the shielded balance. The calls are in
-[app/src/zec.ts](app/src/zec.ts).
+The app integrates Noir Wallet via EIP-6963 (to sign on BNB Chain) and [`@noir-wallet/sdk`](https://www.npmjs.com/package/@noir-wallet/sdk)
+(to pay the escrow from a shielded balance) in [app/src/zec.ts](app/src/zec.ts). As noted above, the Noir Wallet browser extension
+itself has not been live-tested with this app yet; any EVM wallet + Zcash testnet wallet capable of paying a `t2…` address works.
 
 | Path                            | What it is                                                          |
 | ------------------------------- | ------------------------------------------------------------------- |

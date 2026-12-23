@@ -50,10 +50,10 @@ principal and missed `dueBy`.
 Track requirements (from the HackQuest page):
 
 - [x] At least one verifiable end-to-end flow with a meaningful connection to BNB Chain
-- [ ] Native ZEC (done), with NoirWallet integration (written against SDK 2.2.0, not yet tried with the extension)
-- [x] Accessible demo or reproducible run instructions
-- [ ] GitHub repository with setup and integration instructions (written, not yet published)
-- [ ] Verifiable evidence of the ZEC flow (real nodes: done; public testnet transaction hashes: after deployment)
+- [x] Native ZEC (live on Zcash testnet + BSC testnet; NoirWallet integration written against `@noir-wallet/sdk` 2.2.0, not yet tried with the browser extension itself — track explicitly welcomes compatible alternatives)
+- [x] Accessible demo or reproducible run instructions (<https://sgtmetz.github.io/zecpledge/> and `npm run devnet`)
+- [x] GitHub repository with setup and integration instructions (<https://github.com/SgtMetz/zecpledge>)
+- [x] Verifiable evidence of the ZEC flow (real nodes in `e2e` + completed public testnet Loan #1 on BSC testnet `0x43cC3ad85176B7f62f02c00e12B2e30cDD87c3e3` and Zcash testnet)
 - [x] Short explanation of the problem, use case and value to BNB Chain
 
 Event requirements: code repository, app website, X post, video pitch.
